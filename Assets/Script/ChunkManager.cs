@@ -4,30 +4,30 @@ using UnityEngine.Tilemaps;
 
 public class ChunkManager : MonoBehaviour
 {
+    [System.Serializable]
+    public class OreSpawnEntry
+    {
+        public string oreName;
+        public TileBase oreTopTile;
+        public TileBase oreFrontTile;
+        public Color32 oreSpeckColor = new Color32(218, 145, 72, 255);
+        [Range(0.5f, 0.95f)] public float noiseThreshold = 0.72f;
+        public float noiseOffset = 500f;
+        public float minDistanceFromOrigin = 0f;
+    }
+
     [Header("References")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform gridParent;
     [SerializeField] private GameObject chunkPrefab;
     [SerializeField] private GameObject droppedItemPrefab;
 
-    [System.Serializable]
-    public class OreSpawnEntry
-    {
-        public string oreName;
-        public TileBase oreTopTile;          // 광석 윗면 타일 (예: OreCopperTile)
-        public TileBase oreFrontTile;        // 비워두면 아래 색상으로 앞면 광석 타일 자동 생성
-        public Color32 oreSpeckColor = new Color32(218, 145, 72, 255); // 앞면 광석 알갱이 색
-        [Range(0.5f, 0.95f)] public float noiseThreshold = 0.72f;      // 높을수록 희귀함
-        public float noiseOffset = 500f;                               // 광맥별 노이즈 시드 분리값
-        public float minDistanceFromOrigin = 0f;                       // 시작 지점(0,0) 최소 거리
-    }
-
     [Header("Tiles & Mineable Data")]
     [SerializeField] private TileBase groundTile;
     [SerializeField] private TileBase wallTile;
-    [SerializeField] private TileBase oreTile;           // 하위 호환용 유지
+    [SerializeField] private TileBase oreTile;
     [SerializeField] private TileBase wallFrontTile;
-    [SerializeField] private TileBase oreFrontTile;      // 하위 호환용 유지
+    [SerializeField] private TileBase oreFrontTile;
     [SerializeField] private List<OreSpawnEntry> oreEntries = new List<OreSpawnEntry>();
     [SerializeField] private List<TileData> mineableTileList = new List<TileData>();
 
@@ -49,10 +49,10 @@ public class ChunkManager : MonoBehaviour
 
     private HashSet<Vector2Int> loadedChunks = new HashSet<Vector2Int>();
     private Dictionary<TileBase, TileData> tileDataLookup = new Dictionary<TileBase, TileData>();
-
-    private Dictionary<TileBase, TileBase> oreFrontLookup = new Dictionary<TileBase, TileBase>();
     private Dictionary<Vector2Int, TileBase> modifiedWalls = new Dictionary<Vector2Int, TileBase>();
     private Dictionary<Vector2Int, int> currentTileHealth = new Dictionary<Vector2Int, int>();
+    private Dictionary<TileBase, TileBase> oreFrontLookup = new Dictionary<TileBase, TileBase>();
+    private Dictionary<Vector2Int, GameObject> placedObjects = new Dictionary<Vector2Int, GameObject>();
 
     private TileBase runtimeWallFrontTile;
     private TileBase runtimeOreFrontTile;
@@ -79,7 +79,7 @@ public class ChunkManager : MonoBehaviour
     {
         Transform parent = gridParent != null ? gridParent : transform;
         groundLayer = GetOrCreateLayer(parent, "GroundTilemap", 0, 0.5f, false);
-        groundLayer.color = groundBaseTint; // 바닥 레이어 전체에 한 번만 색상 적용
+        groundLayer.color = groundBaseTint;
 
         shadowLayer = GetOrCreateLayer(parent, "ShadowTilemap", 1, 0.5f, false);
         wallFrontLayer = GetOrCreateLayer(parent, "WallFrontTilemap", 2, 0.5f, true);
@@ -157,14 +157,7 @@ public class ChunkManager : MonoBehaviour
 
             TileBase front = entry.oreFrontTile != null
                 ? entry.oreFrontTile
-                : CreateStratifiedFrontTile(
-                    new Color32(124, 118, 112, 255),
-                    new Color32(92, 86, 82, 255),
-                    new Color32(66, 62, 60, 255),
-                    new Color32(28, 26, 28, 255),
-                    true,
-                    entry.oreSpeckColor
-                );
+                : CreateFrontFromTopTile(entry.oreTopTile, entry.oreSpeckColor);
 
             oreFrontLookup.Add(entry.oreTopTile, front);
         }
@@ -223,8 +216,10 @@ public class ChunkManager : MonoBehaviour
                 if (y == 0) tex.SetPixel(x, y, cOutline);
                 else if (y == 7) tex.SetPixel(x, y, cLight);
                 else if (y == 4 && (x % 5 != 0)) tex.SetPixel(x, y, cDark);
-                else if (hasOreSpecks && ((x == 4 && y == 3) || (x == 5 && y == 3) || (x == 11 && y == 5) || (x == 12 && y == 5)))
+                else if (hasOreSpecks && IsOreSpeckPixel(x, y))
                     tex.SetPixel(x, y, cOre);
+                else if (hasOreSpecks && IsOreShadowPixel(x, y))
+                    tex.SetPixel(x, y, cOutline);
                 else tex.SetPixel(x, y, ((x + y * 3) % 7 == 0) ? cDark : cMid);
             }
         }
@@ -235,6 +230,106 @@ public class ChunkManager : MonoBehaviour
         tile.sprite = sprite;
         tile.colliderType = Tile.ColliderType.Grid;
         return tile;
+    }
+
+    private TileBase CreateFrontFromTopTile(TileBase topTile, Color32 fallbackOreColor)
+    {
+        Sprite topSprite = null;
+        if (topTile is Tile standardTile)
+        {
+            topSprite = standardTile.sprite;
+        }
+        else if (topTile is RuleTile ruleTile)
+        {
+            topSprite = ruleTile.m_DefaultSprite;
+        }
+        else if (topTile is AutoTile autoTile)
+        {
+            topSprite = autoTile.m_DefaultSprite;
+        }
+
+        // Read/Write가 꺼져 있거나 스프라이트가 없으면 기존 폴백 타일 사용
+        if (topSprite == null || topSprite.texture == null || !topSprite.texture.isReadable)
+        {
+            return CreateStratifiedFrontTile(
+                new Color32(118, 122, 130, 255),
+                new Color32(88, 92, 100, 255),
+                new Color32(64, 67, 74, 255),
+                new Color32(28, 30, 35, 255),
+                true,
+                fallbackOreColor
+            );
+        }
+
+        Rect rect = topSprite.textureRect;
+        int srcW = Mathf.RoundToInt(rect.width);
+        int srcH = Mathf.RoundToInt(rect.height);
+        int startX = Mathf.RoundToInt(rect.x);
+        int startY = Mathf.RoundToInt(rect.y);
+
+        int outSize = 64; // _x4 규격 통일 (PPU = 64)
+        int visibleFrontHeight = Mathf.RoundToInt(outSize * wallTopHeightOffset); // 약 29px
+        int dotScale = 4; // 64x64 기준 1도트 = 4x4px
+
+        Texture2D tex = new Texture2D(outSize, outSize, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        tex.wrapMode = TextureWrapMode.Clamp;
+
+        for (int y = 0; y < outSize; y++)
+        {
+            // 도트 격자(4px 단위)로 스냅해 픽셀 일관성 유지
+            int snappedY = (y / dotScale) * dotScale;
+            float v = Mathf.Clamp01((float)snappedY / Mathf.Max(1, visibleFrontHeight - dotScale));
+            int sampleY = startY + Mathf.Clamp(Mathf.FloorToInt(v * (srcH - 1)), 0, srcH - 1);
+
+            for (int x = 0; x < outSize; x++)
+            {
+                int snappedX = (x / dotScale) * dotScale;
+                float u = (float)snappedX / outSize;
+                int sampleX = startX + Mathf.Clamp(Mathf.FloorToInt(u * srcW), 0, srcW - 1);
+
+                Color baseCol = topSprite.texture.GetPixel(sampleX, sampleY);
+
+                if (y < dotScale)
+                {
+                    // 최하단 1도트(4px): 바닥과 분리되는 어두운 외곽선
+                    baseCol *= 0.24f;
+                }
+                else if (y >= visibleFrontHeight - dotScale && y < visibleFrontHeight)
+                {
+                    // 윗면 바로 아래 경계 1도트(4px): 살짝 밝은 상단 턱
+                    baseCol *= 0.85f;
+                }
+                else
+                {
+                    // 앞면 본체: 윗면보다 어둡게 톤다운(0.65배) + 중간 가로 지층 음영
+                    float shade = (snappedY == 12 && ((snappedX / dotScale) % 5 != 0)) ? 0.50f : 0.65f;
+                    baseCol *= shade;
+                }
+
+                baseCol.a = 1f;
+                tex.SetPixel(x, y, baseCol);
+            }
+        }
+        tex.Apply();
+
+        Sprite frontSprite = Sprite.Create(tex, new Rect(0, 0, outSize, outSize), new Vector2(0.5f, 0.5f), outSize);
+        Tile frontTile = ScriptableObject.CreateInstance<Tile>();
+        frontTile.sprite = frontSprite;
+        frontTile.colliderType = Tile.ColliderType.Grid;
+        return frontTile;
+    }
+
+    private bool IsOreSpeckPixel(int x, int y)
+    {
+        return (x == 3 && y == 3) || (x == 4 && y == 3) || (x == 4 && y == 4)
+            || (x == 10 && y == 5) || (x == 11 && y == 5) || (x == 11 && y == 6);
+    }
+
+    private bool IsOreShadowPixel(int x, int y)
+    {
+        return (x == 3 && y == 2) || (x == 4 && y == 2)
+            || (x == 10 && y == 4) || (x == 11 && y == 4);
     }
 
     private void Update()
@@ -329,7 +424,7 @@ public class ChunkManager : MonoBehaviour
                 {
                     if (!IsWallAt(globalX, globalY - 1))
                     {
-                        frontTiles[idx] = (currentWall == oreTile) ? runtimeOreFrontTile : runtimeWallFrontTile;
+                        frontTiles[idx] = GetFrontTileForWall(currentWall);
                     }
                     else
                     {
@@ -380,7 +475,6 @@ public class ChunkManager : MonoBehaviour
         loadedChunks.Remove(chunkCoord);
     }
 
-    // 인접 청크와 맞닿는 1칸 테두리의 RuleTile 연결을 즉시 갱신
     private void RefreshChunkBorderRules(Vector2Int chunkCoord)
     {
         int startX = chunkCoord.x * chunkSize;
@@ -427,7 +521,6 @@ public class ChunkManager : MonoBehaviour
         {
             float distFromOrigin = Mathf.Sqrt(globalX * globalX + globalY * globalY);
 
-            // 리스트 아래쪽(희귀 광석)부터 먼저 검사
             for (int i = oreEntries.Count - 1; i >= 0; i--)
             {
                 OreSpawnEntry entry = oreEntries[i];
@@ -509,7 +602,6 @@ public class ChunkManager : MonoBehaviour
             RefreshWallVisualsAt(globalTilePos);
             RefreshWallVisualsAt(globalTilePos + Vector2Int.down);
 
-            // 부서진 칸 주변 3x3 RuleTile 테두리 즉시 재계산
             for (int dx = -1; dx <= 1; dx++)
             {
                 for (int dy = -1; dy <= 1; dy++)
@@ -531,7 +623,7 @@ public class ChunkManager : MonoBehaviour
         {
             bool exposedSouth = !IsWallAt(globalPos.x, globalPos.y - 1);
             TileBase front = exposedSouth
-                ? (top == oreTile ? runtimeOreFrontTile : runtimeWallFrontTile)
+                ? GetFrontTileForWall(top)
                 : runtimeInteriorColliderTile;
             wallFrontLayer.SetTile(cellPos, front);
             shadowLayer.SetTile(cellPos, null);
@@ -560,5 +652,30 @@ public class ChunkManager : MonoBehaviour
         {
             droppedItem.Initialize(data.dropItem, data.dropAmount);
         }
+    }
+
+    public bool CanPlaceAt(Vector2Int globalTilePos)
+    {
+        if (wallTopLayer == null) return false;
+        Vector3Int cellPos = new Vector3Int(globalTilePos.x, globalTilePos.y, 0);
+
+        // 벽이나 광석이 없는 빈 바닥이고, 이미 다른 설치물이 없어야 설치 가능
+        return wallTopLayer.GetTile(cellPos) == null && !placedObjects.ContainsKey(globalTilePos);
+    }
+
+    public void RegisterPlacedObject(Vector2Int globalTilePos, GameObject obj)
+    {
+        placedObjects[globalTilePos] = obj;
+    }
+
+    public GameObject GetPlacedObjectAt(Vector2Int globalTilePos)
+    {
+        placedObjects.TryGetValue(globalTilePos, out GameObject obj);
+        return obj;
+    }
+
+    public void RemovePlacedObject(Vector2Int globalTilePos)
+    {
+        placedObjects.Remove(globalTilePos);
     }
 }

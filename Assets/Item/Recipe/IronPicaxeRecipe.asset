@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab0f7f2e8bc8a7e4584f1a43754ed178, type: 3}
+  m_Name: IronPicaxeRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
+  recipeName: "\uCCA0 \uACE1\uAD2D\uC774"
+  ingredients:
+  - item: {fileID: 11400000, guid: 8992da077d73470fadaf025005a2176b, type: 2}
+    amount: 8
+  resultItem: {fileID: 11400000, guid: c74a229a5f3a0a84fb778818118915e2, type: 2}
+  resultAmount: 1

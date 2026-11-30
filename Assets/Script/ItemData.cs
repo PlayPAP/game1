@@ -21,4 +21,5 @@ public class ItemData : ScriptableObject
 
     [Header("Tool / Pickaxe Stats")]
     public int miningPower = 1;         // 곡괭이일 때 타일에 가하는 대미지
+    public GameObject placeablePrefab;  // 설치형 아이템일 때만 프리팹 연결
 }

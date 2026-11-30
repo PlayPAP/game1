@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
-  m_Name: Item_Stone
+  m_Name: Item_IronIngot
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "\uC0C8 \uC544\uC774\uD15C"
-  icon: {fileID: -231411058953762663, guid: dd7bee0c82faff64383a38a9b8e328f0, type: 3}
+  itemName: "\uCCA0 \uC8FC\uAD34"
+  icon: {fileID: 2913678799778717460, guid: 020667e9969ce354f99fed388843f153, type: 3}
   itemType: 0
   isStackable: 1
   maxStack: 99
-  miningPower: 1
+  miningPower: 0

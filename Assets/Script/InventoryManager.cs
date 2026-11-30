@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -195,6 +196,71 @@ public class InventoryManager : MonoBehaviour
                 clicked.count++;
                 heldSlot.count--;
                 if (heldSlot.count <= 0) heldSlot.Clear();
+            }
+        }
+
+        OnInventoryChanged?.Invoke();
+    }
+
+    // 특정 아이템의 총 보유 개수 반환
+    public int GetItemCount(ItemData targetItem)
+    {
+        if (targetItem == null) return 0;
+
+        int total = 0;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].item == targetItem)
+            {
+                total += slots[i].count;
+            }
+        }
+        return total;
+    }
+
+    // 레시피 제작에 필요한 모든 재료가 충분한지 검사
+    public bool CanCraft(CraftingRecipe recipe)
+    {
+        if (recipe == null || recipe.resultItem == null) return false;
+
+        foreach (var ing in recipe.ingredients)
+        {
+            if (GetItemCount(ing.item) < ing.amount)
+                return false;
+        }
+        return true;
+    }
+
+    // 재료 소모 후 결과 아이템 지급
+    public bool Craft(CraftingRecipe recipe)
+    {
+        if (!CanCraft(recipe)) return false;
+
+        foreach (var ing in recipe.ingredients)
+        {
+            RemoveItem(ing.item, ing.amount);
+        }
+
+        AddItem(recipe.resultItem, recipe.resultAmount);
+        return true;
+    }
+
+    public void RemoveItem(ItemData targetItem, int amountToRemove)
+    {
+        int remaining = amountToRemove;
+
+        for (int i = 0; i < slots.Length && remaining > 0; i++)
+        {
+            if (slots[i].item == targetItem)
+            {
+                int take = Mathf.Min(slots[i].count, remaining);
+                slots[i].count -= take;
+                remaining -= take;
+
+                if (slots[i].count <= 0)
+                {
+                    slots[i].Clear();
+                }
             }
         }
 

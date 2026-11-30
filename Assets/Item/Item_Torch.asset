@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
+  m_Name: Item_Torch
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: "\uD683\uBD88"
+  icon: {fileID: -9091717269627848143, guid: f2977cf635c2a764a952cd0f98bc20cc, type: 3}
+  itemType: 2
+  isStackable: 1
+  maxStack: 99
+  miningPower: 0
+  placeablePrefab: {fileID: 400001, guid: 7b4e91c2a3d84f6091e2b3c4d5f60713, type: 3}
