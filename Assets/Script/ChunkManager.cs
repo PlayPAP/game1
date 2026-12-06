@@ -557,7 +557,7 @@ public class ChunkManager : MonoBehaviour
 
     public bool DamageTile(Vector2Int globalTilePos, int damage)
     {
-        // 1) 설치물(횃불, 작업대, 상자)이 먼저 있는지 확인
+        // 1) 설치물(횃불, 작업대, 상자) 채광 부분
         if (placedObjects.TryGetValue(globalTilePos, out GameObject placedObj) && placedObj != null)
         {
             if (placedObj.TryGetComponent(out PlaceableObject placeable))
@@ -568,6 +568,11 @@ public class ChunkManager : MonoBehaviour
                     placedObjects.Remove(globalTilePos);
                     placeable.OnBroken(this);
                     Destroy(placedObj);
+                    if (SFXManager.Instance != null) SFXManager.Instance.PlayStoneBreak();
+                }
+                else
+                {
+                    if (SFXManager.Instance != null) SFXManager.Instance.PlayStoneHit();
                 }
                 return true;
             }
@@ -589,6 +594,7 @@ public class ChunkManager : MonoBehaviour
 
         hp -= damage;
 
+        // 2) 벽/광석 타일 hp -= damage; 아래의 if (hp > 0) / else 부분
         if (hp > 0)
         {
             currentTileHealth[globalTilePos] = hp;
@@ -599,9 +605,21 @@ public class ChunkManager : MonoBehaviour
 
             wallFrontLayer.SetTileFlags(cellPos, TileFlags.None);
             wallFrontLayer.SetColor(cellPos, Color.Lerp(Color.gray, Color.white, ratio));
+
+            if (SFXManager.Instance != null)
+            {
+                if (IsOreTile(currentTile)) SFXManager.Instance.PlayOreHit();
+                else SFXManager.Instance.PlayStoneHit();
+            }
         }
         else
         {
+            if (SFXManager.Instance != null)
+            {
+                if (IsOreTile(currentTile)) SFXManager.Instance.PlayOreBreak();
+                else SFXManager.Instance.PlayStoneBreak();
+            }
+
             currentTileHealth.Remove(globalTilePos);
             modifiedWalls[globalTilePos] = null;
 
@@ -634,6 +652,13 @@ public class ChunkManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    private bool IsOreTile(TileBase tile)
+    {
+        if (tile == null) return false;
+        if (tile == oreTile) return true;
+        return oreFrontLookup.ContainsKey(tile);
     }
 
     private void RefreshWallVisualsAt(Vector2Int globalPos)

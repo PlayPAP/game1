@@ -62,7 +62,7 @@ public class InventoryManager : MonoBehaviour
         // 게임 시작 시 기본 곡괭이/횃불 지급
         foreach (ItemData item in startingItems)
         {
-            if (item != null) AddItem(item, 1);
+            if (item != null) AddItem(item, 1, false);
         }
         OnInventoryChanged?.Invoke();
     }
@@ -81,9 +81,10 @@ public class InventoryManager : MonoBehaviour
     }
 
     // 아이템 추가 후 가방이 가득 차서 못 넣은 잔여 수량 반환
-    public int AddItem(ItemData item, int amount)
+    public int AddItem(ItemData item, int amount, bool playPickupSound = true)
     {
         if (item == null || amount <= 0) return 0;
+        int initialAmount = amount;
 
         // 1단계: 이미 같은 아이템이 있는 슬롯에 겹쳐 담기
         if (item.isStackable)
@@ -100,6 +101,7 @@ public class InventoryManager : MonoBehaviour
                     if (amount <= 0)
                     {
                         OnInventoryChanged?.Invoke();
+                        if (playPickupSound && SFXManager.Instance != null) SFXManager.Instance.PlayPickup();
                         return 0;
                     }
                 }
@@ -118,12 +120,16 @@ public class InventoryManager : MonoBehaviour
                 if (amount <= 0)
                 {
                     OnInventoryChanged?.Invoke();
+                    if (playPickupSound && SFXManager.Instance != null) SFXManager.Instance.PlayPickup();
                     return 0;
                 }
             }
         }
 
         OnInventoryChanged?.Invoke();
+        if (amount < initialAmount && playPickupSound && SFXManager.Instance != null)
+            SFXManager.Instance.PlayPickup();
+
         return amount;
     }
 
@@ -241,7 +247,7 @@ public class InventoryManager : MonoBehaviour
             RemoveItem(ing.item, ing.amount);
         }
 
-        AddItem(recipe.resultItem, recipe.resultAmount);
+        AddItem(recipe.resultItem, recipe.resultAmount, false);
         return true;
     }
 

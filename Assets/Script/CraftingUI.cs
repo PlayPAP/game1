@@ -296,6 +296,7 @@ public class CraftingUI : MonoBehaviour
 
         if (InventoryManager.Instance.Craft(selectedRecipe))
         {
+            if (SFXManager.Instance != null) SFXManager.Instance.PlayCraft();
             SelectRecipe(selectedRecipe);
         }
     }

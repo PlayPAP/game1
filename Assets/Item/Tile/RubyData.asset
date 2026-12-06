@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RubyData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: 5d69d6e7b806d0441b351baa835ec907, type: 2}
-  maxHealth: 402
+  maxHealth: 938
   requiredMiningPower: 134
   dropItem: {fileID: 11400000, guid: dc1566016cf21f1419626bf3b95c0f78, type: 2}
   dropAmount: 1

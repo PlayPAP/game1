@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MoonstoneData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: fcd013272eb60fc4dad62c872e3c6a65, type: 2}
-  maxHealth: 78
+  maxHealth: 182
   requiredMiningPower: 26
   dropItem: {fileID: 11400000, guid: 5b019302850d87f40a2fc64bf52c0adc, type: 2}
   dropAmount: 1

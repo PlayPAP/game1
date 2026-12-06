@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PearlData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: 764e564e8a290b84e9e0e09e599b72dc, type: 2}
-  maxHealth: 51
+  maxHealth: 119
   requiredMiningPower: 17
   dropItem: {fileID: 11400000, guid: d8cc5b867fd82654cba2102bd609a27e, type: 2}
   dropAmount: 1

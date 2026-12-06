@@ -91,5 +91,6 @@ public class PlayerPlacer : MonoBehaviour
         }
 
         InventoryManager.Instance.RemoveItem(item, 1);
+        if (SFXManager.Instance != null) SFXManager.Instance.PlayPlace();
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WallData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: 0823ad952ca0c21439c1def5db8deb92, type: 2}
-  maxHealth: 10
+  maxHealth: 12
   requiredMiningPower: 1
   dropItem: {fileID: 11400000, guid: f344a68f394e96a4a828fe96720acdb4, type: 2}
   dropAmount: 1

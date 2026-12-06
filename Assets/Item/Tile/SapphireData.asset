@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SapphireData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: a6f0a14868a94fa4486284a5c63a64df, type: 2}
-  maxHealth: 267
+  maxHealth: 623
   requiredMiningPower: 89
   dropItem: {fileID: 11400000, guid: 9246b2136007e9f4d8646e45fe813178, type: 2}
   dropAmount: 1

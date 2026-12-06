@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DiamondData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: 73ce4b8405a32a24f97a44fa4900300d, type: 2}
-  maxHealth: 603
+  maxHealth: 1407
   requiredMiningPower: 201
   dropItem: {fileID: 11400000, guid: 01449494feaf31345997d0f911549473, type: 2}
   dropAmount: 1

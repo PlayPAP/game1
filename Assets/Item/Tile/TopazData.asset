@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TopazData
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   tileAsset: {fileID: 11400000, guid: 7e9adceedbaa37e459f0c04f5d39c569, type: 2}
-  maxHealth: 117
+  maxHealth: 273
   requiredMiningPower: 39
   dropItem: {fileID: 11400000, guid: 541f3ab5f14852d40bcea0770c71326b, type: 2}
   dropAmount: 1
