@@ -17,5 +17,5 @@ MonoBehaviour:
   itemType: 1
   isStackable: 0
   maxStack: 1
-  miningPower: 11
+  miningPower: 17
   placeablePrefab: {fileID: 0}

@@ -137,7 +137,10 @@ public class InventoryUI : MonoBehaviour
             cursorIcon.gameObject.SetActive(true);
             cursorIcon.transform.position = Input.mousePosition;
             cursorIcon.sprite = held.item.icon;
-            cursorCountText.text = (held.item.isStackable && held.count > 1) ? held.count.ToString() : "";
+            if (cursorCountText != null)
+            {
+                cursorCountText.text = (held.item.isStackable && held.count > 1) ? held.count.ToString() : "";
+            }
         }
     }
 

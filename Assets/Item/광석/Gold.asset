@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Gold
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: "\uAE08"
-  icon: {fileID: -6949447360970779506, guid: b84fe45420f250c49b8440f12e051150, type: 3}
+  icon: {fileID: 5241696060819321605, guid: 79cb574142240c040a2185a6c4561d80, type: 3}
   itemType: 0
   isStackable: 1
   maxStack: 99
   miningPower: 1
+  placeablePrefab: {fileID: 0}

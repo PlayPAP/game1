@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab0f7f2e8bc8a7e4584f1a43754ed178, type: 3}
+  m_Name: Recipe_Chest
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
+  recipeName: "\uC0C1\uC790"
+  ingredients:
+  - item: {fileID: 11400000, guid: f344a68f394e96a4a828fe96720acdb4, type: 2}
+    amount: 8
+  resultItem: {fileID: 11400000, guid: 55969554bb966044bb6130230f15d951, type: 2}
+  resultAmount: 1

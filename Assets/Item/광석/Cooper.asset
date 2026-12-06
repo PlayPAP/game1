@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Cooper
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: "\uAD6C\uB9AC"
-  icon: {fileID: 2005111814683573806, guid: dab477984bec91945b9034fa78e149c3, type: 3}
+  icon: {fileID: 6085191013066661430, guid: 3654591d34a0c394593ba5fd7484e944, type: 3}
   itemType: 0
   isStackable: 1
   maxStack: 99
   miningPower: 1
+  placeablePrefab: {fileID: 0}

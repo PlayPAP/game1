@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
+  m_Name: Item_Workbench
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: "\uC791\uC5C5\uB300"
+  icon: {fileID: -797786309833991260, guid: afd7b26c0f28ebc4786d1c8324b10305, type: 3}
+  itemType: 0
+  isStackable: 1
+  maxStack: 99
+  miningPower: 1
+  placeablePrefab: {fileID: 6652701075093006473, guid: 760b6775a3bb7ab4ea4005f377f56fd1, type: 3}

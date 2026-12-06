@@ -1,9 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Workbench : MonoBehaviour
 {
+    [Header("Interaction")]
     [SerializeField] private float interactRange = 2.2f;
-    [SerializeField] private GameObject interactPrompt; // 머리 위 "[E] 제작" 안내 오브젝트 (선택)
+    [SerializeField] private GameObject interactPrompt;
+
+    [Header("Workbench Tier Settings")]
+    [SerializeField] private string workbenchTitle = "작업대 제작";
+    [SerializeField] private List<CraftingRecipe> recipes = new List<CraftingRecipe>();
 
     private Transform player;
 
@@ -17,6 +23,7 @@ public class Workbench : MonoBehaviour
     private void Update()
     {
         if (player == null || CraftingUI.Instance == null) return;
+        if (ChestUI.Instance != null && ChestUI.Instance.IsOpen) return;
 
         float dist = Vector2.Distance(transform.position, player.position);
         bool inRange = dist <= interactRange;
@@ -28,10 +35,9 @@ public class Workbench : MonoBehaviour
 
         if (inRange && Input.GetKeyDown(KeyCode.E))
         {
-            if (CraftingUI.Instance.IsOpen) CraftingUI.Instance.Close();
-            else CraftingUI.Instance.Open();
+            CraftingUI.Instance.ToggleWorkbench(workbenchTitle, recipes, this);
         }
-        else if (!inRange && CraftingUI.Instance.IsOpen)
+        else if (!inRange && CraftingUI.Instance.IsOpen && CraftingUI.Instance.CurrentWorkbench == this)
         {
             CraftingUI.Instance.Close();
         }

@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
-  m_Name: Dirt
+  m_Name: Item_EmeraldWorkbench
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: "\uC0C8 \uC544\uC774\uD15C"
-  icon: {fileID: -6322739040362837980, guid: 469d8e67e2bf0fb47bdc6e4766305c4f, type: 3}
+  itemName: "\uC5D0\uBA54\uB784\uB4DC \uC791\uC5C5\uB300"
+  icon: {fileID: -9210024591967341962, guid: 5d0fac3a749f8de4a91ba849c80e1ffb, type: 3}
   itemType: 0
   isStackable: 1
   maxStack: 99
   miningPower: 1
+  placeablePrefab: {fileID: 6652701075093006473, guid: 6fd471a25674f314bb7138b6cfec39dd, type: 3}

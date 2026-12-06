@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
+  m_Name: Item_MoonstoneIngot
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: "\uBB38\uC2A4\uD1A4 \uC8FC\uAD34"
+  icon: {fileID: -3987316318285197323, guid: 21361ddc3a273b047a32bf96b43dc92a, type: 3}
+  itemType: 0
+  isStackable: 1
+  maxStack: 99
+  miningPower: 0
+  placeablePrefab: {fileID: 0}

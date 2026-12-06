@@ -266,4 +266,8 @@ public class InventoryManager : MonoBehaviour
 
         OnInventoryChanged?.Invoke();
     }
+    public void NotifyInventoryChanged()
+    {
+        OnInventoryChanged?.Invoke();
+    }
 }

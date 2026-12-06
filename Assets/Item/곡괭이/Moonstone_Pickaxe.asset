@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
+  m_Name: Moonstone_Pickaxe
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: "\uBB38\uC2A4\uD1A4 \uACE1\uAD2D\uC774"
+  icon: {fileID: 758949778179769316, guid: 7756f27595911b8488ff82e86354042e, type: 3}
+  itemType: 1
+  isStackable: 0
+  maxStack: 1
+  miningPower: 39
+  placeablePrefab: {fileID: 0}

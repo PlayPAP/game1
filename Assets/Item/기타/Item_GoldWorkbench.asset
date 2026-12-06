@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4d64e5d196e64e44bb9419f1dbcaff9, type: 3}
+  m_Name: Item_GoldWorkbench
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: "\uAE08 \uC791\uC5C5\uB300"
+  icon: {fileID: 525254517096649839, guid: fa088a316eb492a4fb3e85eaf0d43630, type: 3}
+  itemType: 0
+  isStackable: 1
+  maxStack: 99
+  miningPower: 1
+  placeablePrefab: {fileID: 6652701075093006473, guid: 5a576c640f48a544c9773a0828be08fe, type: 3}

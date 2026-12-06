@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 400003}
   - component: {fileID: 400004}
   - component: {fileID: 400005}
+  - component: {fileID: 7734420999936045437}
   m_Layer: 0
   m_Name: TorchPrefab
   m_TagString: Untagged
@@ -176,5 +177,19 @@ MonoBehaviour:
   baseOuterRadius: 5.5
   radiusVariation: 0.25
   flickerSpeed: 6
-  sourceItem: {fileID: 0}
+--- !u!114 &7734420999936045437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3213d3cbe5494ea4cbe2f88e35de3195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableObject
+  itemData: {fileID: 11400000, guid: 7b4e91c2a3d84f6091e2b3c4d5f60714, type: 2}
+  maxHealth: 1
+  requiredMiningPower: 1
   gridPos: {x: 0, y: 0}

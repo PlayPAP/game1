@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PlayerMining : MonoBehaviour
 {
@@ -16,10 +17,21 @@ public class PlayerMining : MonoBehaviour
     private void Awake()
     {
         mainCamera = Camera.main;
+        if (chunkManager == null) chunkManager = FindAnyObjectByType<ChunkManager>();
     }
 
     private void Update()
     {
+        if (PlayerPlacer.BlockMiningUntilMouseUp)
+            return;
+
+        if ((CraftingUI.Instance != null && CraftingUI.Instance.IsOpen) ||
+            (ChestUI.Instance != null && ChestUI.Instance.IsOpen) ||
+            (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+        {
+            return;
+        }
+
         if (Input.GetMouseButton(0) && Time.time >= nextMineTime)
         {
             if (AttemptMineAtMouse())
@@ -31,6 +43,7 @@ public class PlayerMining : MonoBehaviour
 
     private bool AttemptMineAtMouse()
     {
+        if (mainCamera == null) mainCamera = Camera.main;
         if (chunkManager == null || mainCamera == null) return false;
 
         Vector3 mouseScreenPos = Input.mousePosition;

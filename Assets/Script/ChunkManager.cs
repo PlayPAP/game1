@@ -14,6 +14,7 @@ public class ChunkManager : MonoBehaviour
         [Range(0.5f, 0.95f)] public float noiseThreshold = 0.72f;
         public float noiseOffset = 500f;
         public float minDistanceFromOrigin = 0f;
+        public float maxDistanceFromOrigin = 0f;
     }
 
     [Header("References")]
@@ -525,6 +526,7 @@ public class ChunkManager : MonoBehaviour
             {
                 OreSpawnEntry entry = oreEntries[i];
                 if (entry.oreTopTile == null || distFromOrigin < entry.minDistanceFromOrigin) continue;
+                if (entry.maxDistanceFromOrigin > 0f && distFromOrigin > entry.maxDistanceFromOrigin) continue;
 
                 float oreNoise = Mathf.PerlinNoise(
                     (globalX + seed + entry.noiseOffset) * 0.15f,
@@ -545,6 +547,9 @@ public class ChunkManager : MonoBehaviour
 
     public bool HasMineableTile(Vector2Int globalTilePos)
     {
+        if (placedObjects.ContainsKey(globalTilePos))
+            return true;
+
         Vector3Int cellPos = new Vector3Int(globalTilePos.x, globalTilePos.y, 0);
         TileBase tile = wallTopLayer.GetTile(cellPos);
         return tile != null && tileDataLookup.ContainsKey(tile);
@@ -552,6 +557,23 @@ public class ChunkManager : MonoBehaviour
 
     public bool DamageTile(Vector2Int globalTilePos, int damage)
     {
+        // 1) 설치물(횃불, 작업대, 상자)이 먼저 있는지 확인
+        if (placedObjects.TryGetValue(globalTilePos, out GameObject placedObj) && placedObj != null)
+        {
+            if (placedObj.TryGetComponent(out PlaceableObject placeable))
+            {
+                bool broken = placeable.TakeDamage(damage);
+                if (broken)
+                {
+                    placedObjects.Remove(globalTilePos);
+                    placeable.OnBroken(this);
+                    Destroy(placedObj);
+                }
+                return true;
+            }
+        }
+
+        // 2) 기존 벽/광석 타일 채광 로직 (아래 기존 코드 그대로 유지)
         Vector3Int cellPos = new Vector3Int(globalTilePos.x, globalTilePos.y, 0);
         TileBase currentTile = wallTopLayer.GetTile(cellPos);
         if (currentTile == null || !tileDataLookup.TryGetValue(currentTile, out TileData data))
@@ -643,14 +665,21 @@ public class ChunkManager : MonoBehaviour
 
     private void SpawnDroppedItem(Vector2Int globalTilePos, TileData data)
     {
-        if (droppedItemPrefab == null || data.dropItem == null) return;
-
+        if (data == null) return;
         Vector3 spawnPos = new Vector3(globalTilePos.x + 0.5f, globalTilePos.y + 0.5f, 0f);
-        GameObject itemObj = Instantiate(droppedItemPrefab, spawnPos, Quaternion.identity);
+        SpawnDroppedItem(spawnPos, data.dropItem, data.dropAmount);
+    }
+
+    public void SpawnDroppedItem(Vector3 worldPos, ItemData item, int amount)
+    {
+        if (droppedItemPrefab == null || item == null || amount <= 0) return;
+
+        Vector2 scatter = Random.insideUnitCircle * 0.22f;
+        GameObject itemObj = Instantiate(droppedItemPrefab, worldPos + (Vector3)scatter, Quaternion.identity);
 
         if (itemObj.TryGetComponent(out DroppedItem droppedItem))
         {
-            droppedItem.Initialize(data.dropItem, data.dropAmount);
+            droppedItem.Initialize(item, amount);
         }
     }
 

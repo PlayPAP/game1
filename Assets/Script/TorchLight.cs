@@ -11,9 +11,6 @@ public class TorchLight : MonoBehaviour
     [SerializeField] private float radiusVariation = 0.25f;
     [SerializeField] private float flickerSpeed = 6f;
 
-    [HideInInspector] public ItemData sourceItem;
-    [HideInInspector] public Vector2Int gridPos;
-
     private float noiseSeed;
 
     private void Awake()
@@ -27,7 +24,7 @@ public class TorchLight : MonoBehaviour
         if (torchLight == null) return;
 
         float noise = Mathf.PerlinNoise(noiseSeed, Time.time * flickerSpeed);
-        float offset = (noise - 0.5f) * 2f; // -1 ~ 1
+        float offset = (noise - 0.5f) * 2f;
 
         torchLight.intensity = baseIntensity + offset * intensityVariation;
         torchLight.pointLightOuterRadius = baseOuterRadius + offset * radiusVariation;

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Iron
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: "\uCCA0"
-  icon: {fileID: 2913678799778717460, guid: 020667e9969ce354f99fed388843f153, type: 3}
+  icon: {fileID: 6148940050633733990, guid: 468113df009fe134fbb43eb9265756c6, type: 3}
   itemType: 0
   isStackable: 1
   maxStack: 99
   miningPower: 1
+  placeablePrefab: {fileID: 0}
